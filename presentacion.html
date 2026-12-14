@@ -176,6 +176,9 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 #presNavAdvisor .pdot,#presNavProsp .pdot{padding:2px 8px;border-radius:5px;font-size:.6rem;font-weight:600;cursor:pointer;background:rgba(255,255,255,.06);color:var(--gray);border:1px solid var(--gray3);transition:all .25s}
 #presNavAdvisor .pdot.active{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
+<!-- Analítica sin cookies (Umami · stats.fenixia.tech) -->
+<script defer src="https://stats.fenixia.tech/s.js" data-website-id="7ea80d12-ca49-4eef-a9d0-b1d933978ec4" data-domains="advisor.fenixia.tech"></script>
+<script>(function(){function t(n,d){if(window.umami){window.umami.track(n,d)}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a){return}var h=a.getAttribute('href')||'',p={pagina:location.pathname};if(/^tel:/i.test(h)){t('telefono',p)}else if(/^mailto:/i.test(h)){t('email',p)}else if(/wa\.me|whatsapp\.com/i.test(h)){t('whatsapp',p)}else if(/^#contact/i.test(h)){p.texto=(a.textContent||'').trim().slice(0,40);t('cta_contacto',p)}else if(/^https?:/i.test(h)&&a.hostname!==location.hostname){p.destino=a.hostname;t('enlace_externo',p)}},true);document.addEventListener('submit',function(e){t('formulario',{pagina:location.pathname,form:e.target.id||e.target.getAttribute('name')||''})},true)})();</script>
 </head>
 <body>
 
