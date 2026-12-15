@@ -14,7 +14,6 @@
 
 :root {
   --papel: #f5f7fb; --hoja: #ffffff; --tinta: #121a33; --tinta-2: #4a5470; --linea: #d6deef;
-  --teal: #0d9488;          /* FENIX IA: firma común en el pie */
   --acento: #0d9488; --acento-osc: #0b6e66; --acento-suave: #e6f5f3;
   --sans: 'Space Grotesk', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -121,7 +120,7 @@ p { margin: 0; }
 
 .pie { padding: 48px 0 40px; font-size: var(--t-s); color: var(--tinta-2); }
 .pie .envoltura { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
-.pie .marca b { color: var(--teal); }
+.pie .marca { color: var(--tinta); }   /* FENIX en el color del producto, como en la cabecera */
 .pie h4 { margin: 0 0 12px; color: var(--tinta); font-size: var(--t-s); font-weight: 600; }
 .pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pie a { color: var(--tinta-2); text-decoration: none; }
