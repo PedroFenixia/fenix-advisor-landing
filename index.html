@@ -7,7 +7,7 @@
 <meta name="description" content="Fenix Advisor responde las dudas laborales, fiscales, mercantiles y contables de tu empresa cruzando el Estatuto de los Trabajadores con tu convenio colectivo, y te lleva el calendario de obligaciones.">
 <meta name="author" content="FENIXIA SOLUTIONS S.L.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#be123c">
+<meta name="theme-color" content="#a0703c">
 <link rel="canonical" href="https://advisor.fenixia.tech/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://advisor.fenixia.tech/">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="familia.css">
 <style>
-:root { --acento: #be123c; --acento-osc: #9f1239; --acento-suave: #fdecef; }
+:root { --acento: #a0703c; --acento-osc: #7c5228; --acento-suave: #f5ece2; }
 
 .consulta { padding: 18px 20px 20px; }
 .consulta-empresa { font-size: var(--t-xs); color: var(--tinta-2); padding-bottom: 12px; border-bottom: 1px solid var(--linea); }
@@ -35,11 +35,14 @@
 @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800;  font-display: swap; src: url(fonts/newsreader-latin-standard-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Public Sans'; font-style: normal; font-weight: 100 900;  font-display: swap; src: url(fonts/public-sans-latin-wght-normal.woff2) format('woff2'); }
 
-:root { --papel: #ffffff; --hoja: #fbfafa; --tinta: #1d1416; --tinta-2: #5e5255; --linea: #e8e1e2;
+:root { --papel: #ffffff; --hoja: #fbf9f6; --tinta: #1f1810; --tinta-2: #5f5448; --linea: #e8e0d4;
   --sans: 'Public Sans', system-ui, sans-serif; --display: 'Newsreader', Georgia, serif; --nav-fondo: rgba(255,255,255,.92);
   --radio: 2px; --radio-boton: 2px; --sombra: none;
   --t-3xl: clamp(3rem, 7vw, 5.6rem); }
 h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
+/* El blanco sobre #a0703c da 4,3:1: el botón usa el marrón oscuro del producto. */
+.boton-principal { background: #7c5228; }
+.boton-principal:hover { background: #5e3d1c; }
 .portada h1 { font-weight: 400; line-height: .98; font-variation-settings: "opsz" 72; }
 .portada .entradilla { font-family: var(--display); font-size: 1.45rem; color: var(--tinta); }
 .portada .envoltura { border-left: 1px solid var(--linea); padding-left: 48px; }
@@ -58,7 +61,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
 .precio, .plan { font-family: var(--display); font-weight: 500; }
 .precio-unico .pu-cifra b { font-weight: 400; }
 .preguntas summary { font-family: var(--display); font-weight: 500; font-size: 1.4rem; }
-.final { background: #3b0a17; }
+.final { background: #3a2814; }
 .final h2 { font-weight: 400; font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
 .formulario { border-radius: 0; }
 @media (max-width: 760px) {
