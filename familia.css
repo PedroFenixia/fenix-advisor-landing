@@ -21,7 +21,7 @@
   --ancho: 1160px;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 var(--t-m)/1.6 var(--sans); }
 img { max-width: 100%; display: block; }
 section[id] { scroll-margin-top: 76px; }
