@@ -14,7 +14,7 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#1e2633;--bg2:#243040;--bg3:#2c394d;--card:#253345;
-  --red:#e11d48;--red-bright:#f43f5e;--red-glow:rgba(225,29,72,.12);
+  --marca:#c8935a;--marca-clara:#dcae7a;--marca-fondo:#8a5c2f;--marca-brillo:rgba(200,147,90,.12);
   --teal:#14b8a6;--teal-bright:#2dd4bf;
   --silver:#c4c8c4;--silver-light:#e2e2e2;--white:#f0f2f0;
   --gray:#7a8494;--gray2:#3d4a5c;--gray3:#2a3040;
@@ -23,19 +23,19 @@
 }
 html{scroll-behavior:smooth;scroll-snap-type:y mandatory;font-size:16px}
 body{font-family:var(--font);background:var(--bg);color:var(--silver);line-height:1.65;overflow-x:hidden}
-a{color:var(--red);text-decoration:none;transition:all .25s}
-a:hover{color:var(--red-bright)}
-::selection{background:var(--red);color:var(--bg)}
+a{color:var(--marca);text-decoration:none;transition:all .25s}
+a:hover{color:var(--marca-clara)}
+::selection{background:var(--marca);color:var(--bg)}
 
 /* -- SLIDES -- */
 .slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 80px;scroll-snap-align:start;position:relative;overflow:hidden}
-.slide::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(225,29,72,.04) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(139,124,200,.03) 0%,transparent 50%);pointer-events:none}
+.slide::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(200,147,90,.04) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(139,124,200,.03) 0%,transparent 50%);pointer-events:none}
 .slide-content{max-width:1180px;width:100%;position:relative;z-index:1}
 
 /* -- NAV DOTS -- */
 .nav{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:12px}
 .nav-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.2);cursor:pointer;transition:all .3s}
-.nav-dot:hover,.nav-dot.active{background:var(--red);border-color:var(--red);transform:scale(1.3)}
+.nav-dot:hover,.nav-dot.active{background:var(--marca);border-color:var(--marca);transform:scale(1.3)}
 .slide-counter{position:fixed;bottom:30px;right:30px;font-size:13px;color:var(--gray);z-index:100;font-weight:500;font-family:var(--mono)}
 .keyboard-hint{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);color:var(--gray);font-size:.75rem;z-index:100;opacity:.5;display:flex;align-items:center;gap:8px}
 .key{display:inline-block;padding:2px 8px;background:rgba(255,255,255,.06);border-radius:4px;font-size:.7rem;font-family:var(--mono);border:1px solid var(--gray3)}
@@ -45,22 +45,23 @@ h1{font-size:3.8rem;font-weight:800;line-height:1.1;letter-spacing:-.8px;color:v
 h2{font-size:2.5rem;font-weight:800;line-height:1.18;letter-spacing:-.4px;margin-bottom:36px;color:var(--white)}
 h3{font-size:1.3rem;font-weight:700;margin-bottom:12px;color:var(--white)}
 p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
-.hl{color:var(--red-bright)}
+.hl{color:var(--marca-clara)}
 .hl-teal{color:var(--teal-bright)}
 .hl-purple{color:var(--purple)}
-.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;padding:.3rem .85rem;border-radius:100px;background:rgba(225,29,72,.06);border:1px solid rgba(225,29,72,.1)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--marca);margin-bottom:.8rem;padding:.3rem .85rem;border-radius:100px;background:rgba(200,147,90,.06);border:1px solid rgba(200,147,90,.1)}
 .subtitle{font-size:1.2rem;color:var(--gray);font-weight:400;margin-top:16px;max-width:680px}
 
 /* -- GRIDS -- */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.grid-eco{grid-template-columns:repeat(5,1fr);gap:16px}
 
 /* -- CARDS -- */
 .card{background:var(--card);border-radius:14px;padding:2rem 1.6rem;border:1px solid var(--gray3);position:relative;overflow:hidden;transition:all .4s ease}
-.card:hover{border-color:rgba(225,29,72,.25);transform:translateY(-4px) scale(1.03);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.card:hover{border-color:rgba(200,147,90,.25);transform:translateY(-4px) scale(1.03);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
-.card:nth-child(1)::before{background:linear-gradient(90deg,var(--red),var(--red-bright))}
+.card:nth-child(1)::before{background:linear-gradient(90deg,var(--marca),var(--marca-clara))}
 .card:nth-child(2)::before{background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
 .card:nth-child(3)::before{background:linear-gradient(90deg,var(--purple),#a99ad8)}
 .card:nth-child(4)::before{background:linear-gradient(90deg,var(--orange),#e8a96a)}
@@ -73,7 +74,7 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 /* -- STATS -- */
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
 .stat{text-align:center;padding:26px;background:var(--card);border-radius:14px;border:1px solid var(--gray3)}
-.stat-number{font-size:2.6rem;font-weight:800;line-height:1;margin-bottom:6px;font-family:var(--mono);color:var(--red)}
+.stat-number{font-size:2.6rem;font-weight:800;line-height:1;margin-bottom:6px;font-family:var(--mono);color:var(--marca)}
 .stat-label{color:var(--gray);font-size:.8rem;font-weight:500}
 
 /* -- PROBLEM LIST -- */
@@ -88,39 +89,39 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 
 /* -- TECH CARDS -- */
 .tech-card{background:var(--card);border-radius:10px;padding:1.4rem 1rem;text-align:center;border:1px solid var(--gray3);transition:all .3s}
-.tech-card:hover{border-color:rgba(225,29,72,.2);transform:translateY(-3px)}
+.tech-card:hover{border-color:rgba(200,147,90,.2);transform:translateY(-3px)}
 .tech-icon{font-size:2rem;margin-bottom:.5rem}
 .tech-card h3{font-size:.88rem;margin-bottom:4px}
 .tech-card p{font-size:.75rem}
 
 /* -- ROLE CARDS -- */
 .role-card{background:var(--card);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;border:1px solid var(--gray3);transition:all .3s}
-.role-card:hover{border-color:rgba(225,29,72,.2);transform:translateY(-3px) scale(1.02)}
+.role-card:hover{border-color:rgba(200,147,90,.2);transform:translateY(-3px) scale(1.02)}
 .role-icon{font-size:1.8rem;flex-shrink:0}
 .role-card h3{font-size:.9rem;margin-bottom:3px}
 .role-card p{font-size:.78rem;margin:0}
 
 /* -- STEP CARDS -- */
 .step-card{background:var(--card);border-radius:14px;padding:2rem 1.6rem;border:1px solid var(--gray3);position:relative;overflow:hidden;transition:all .4s ease}
-.step-card:hover{border-color:rgba(225,29,72,.25);transform:translateY(-4px) scale(1.03);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.step-number{font-size:3rem;font-weight:800;color:var(--red);opacity:.3;font-family:var(--mono);line-height:1;margin-bottom:.5rem}
+.step-card:hover{border-color:rgba(200,147,90,.25);transform:translateY(-4px) scale(1.03);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.step-number{font-size:3rem;font-weight:800;color:var(--marca);opacity:.3;font-family:var(--mono);line-height:1;margin-bottom:.5rem}
 .step-card h3{font-size:1.1rem;margin-bottom:.35rem}
 .step-card p{font-size:.85rem;line-height:1.6}
 
 /* -- CTA -- */
 .cta-slide{text-align:center}
 .cta-slide h1{margin-bottom:16px}
-.cta-button{display:inline-flex;align-items:center;gap:.5rem;margin-top:32px;padding:16px 40px;background:var(--red);color:#fff;border-radius:8px;font-size:1.1rem;font-weight:700;text-decoration:none;transition:all .3s;border:none;cursor:pointer;font-family:var(--font);box-shadow:0 0 25px rgba(225,29,72,.2)}
-.cta-button:hover{background:var(--red-bright);transform:translateY(-3px) scale(1.02);box-shadow:0 8px 35px rgba(225,29,72,.3);color:#fff}
+.cta-button{display:inline-flex;align-items:center;gap:.5rem;margin-top:32px;padding:16px 40px;background:var(--marca-fondo);color:#fff;border-radius:8px;font-size:1.1rem;font-weight:700;text-decoration:none;transition:all .3s;border:none;cursor:pointer;font-family:var(--font);box-shadow:0 0 25px rgba(200,147,90,.2)}
+.cta-button:hover{background:#a0703c;transform:translateY(-3px) scale(1.02);box-shadow:0 8px 35px rgba(200,147,90,.3);color:#fff}
 .contact-info{margin-top:32px;color:var(--gray);font-size:.9rem}
-.contact-info a{color:var(--red);text-decoration:none}
+.contact-info a{color:var(--marca);text-decoration:none}
 
 /* -- BADGE -- */
-.badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red-bright);padding:.4rem 1.2rem;border-radius:100px;background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.2);margin-bottom:1.2rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--marca-clara);padding:.4rem 1.2rem;border-radius:100px;background:rgba(200,147,90,.08);border:1px solid rgba(200,147,90,.2);margin-bottom:1.2rem}
 
 /* -- LOGO -- */
 .logo{font-weight:800;font-size:1.6rem;color:var(--silver-light);letter-spacing:1.5px}
-.logo em{font-style:normal;color:var(--red)}
+.logo em{font-style:normal;color:var(--marca)}
 
 /* -- DECORATIVE -- */
 .glow-orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;opacity:.35}
@@ -138,12 +139,12 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 /* -- PRICING -- */
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
 .pricing-card{background:var(--card);border-radius:14px;padding:2rem 1.6rem;border:1px solid var(--gray3);text-align:center;transition:all .4s ease;position:relative}
-.pricing-card:hover{border-color:rgba(225,29,72,.25);transform:translateY(-4px) scale(1.03);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.pricing-card.featured{border-color:var(--red);box-shadow:0 0 30px rgba(225,29,72,.15)}
-.pricing-card.featured::after{content:'Recomendado';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:.7rem;font-weight:700;padding:4px 16px;border-radius:100px;letter-spacing:1px;text-transform:uppercase}
+.pricing-card:hover{border-color:rgba(200,147,90,.25);transform:translateY(-4px) scale(1.03);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pricing-card.featured{border-color:var(--marca);box-shadow:0 0 30px rgba(200,147,90,.15)}
+.pricing-card.featured::after{content:'Recomendado';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--marca-fondo);color:#fff;font-size:.7rem;font-weight:700;padding:4px 16px;border-radius:100px;letter-spacing:1px;text-transform:uppercase}
 .pricing-plan{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:4px}
 .pricing-target{font-size:.78rem;color:var(--gray);margin-bottom:16px}
-.pricing-price{font-size:3rem;font-weight:800;color:var(--red);font-family:var(--mono);line-height:1}
+.pricing-price{font-size:3rem;font-weight:800;color:var(--marca);font-family:var(--mono);line-height:1}
 .pricing-price span{font-size:1rem;font-weight:500;color:var(--gray)}
 .pricing-features{list-style:none;margin-top:20px;text-align:left}
 .pricing-features li{padding:6px 0;font-size:.82rem;color:var(--gray);display:flex;align-items:center;gap:8px}
@@ -160,7 +161,7 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
   .slide{padding:40px 24px}
   h1{font-size:2.4rem}
   h2{font-size:1.9rem}
-  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-2,.grid-3,.grid-4,.grid-eco{grid-template-columns:1fr}
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .pricing-grid{grid-template-columns:1fr}
   .nav{display:none}
@@ -174,7 +175,7 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 }
 .pslide{transition:opacity .4s}
 #presNavAdvisor .pdot,#presNavProsp .pdot{padding:2px 8px;border-radius:5px;font-size:.6rem;font-weight:600;cursor:pointer;background:rgba(255,255,255,.06);color:var(--gray);border:1px solid var(--gray3);transition:all .25s}
-#presNavAdvisor .pdot.active{background:var(--red);color:#fff;border-color:var(--red)}
+#presNavAdvisor .pdot.active{background:var(--marca-fondo);color:#fff;border-color:var(--marca)}
 </style>
 <!-- Analítica sin cookies (Umami · stats.fenixia.tech) -->
 <script defer src="https://stats.fenixia.tech/s.js" data-website-id="7ea80d12-ca49-4eef-a9d0-b1d933978ec4" data-domains="advisor.fenixia.tech"></script>
@@ -191,7 +192,7 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 <!-- SLIDE 1: PORTADA -->
 <!-- ═══════════════════════════════ -->
 <section class="slide" id="slide-1">
-  <div class="glow-orb" style="width:600px;height:600px;background:rgba(225,29,72,.12);top:-200px;right:-200px"></div>
+  <div class="glow-orb" style="width:600px;height:600px;background:rgba(200,147,90,.12);top:-200px;right:-200px"></div>
   <div class="glow-orb" style="width:400px;height:400px;background:rgba(139,124,200,.08);bottom:-100px;left:-100px"></div>
   <div class="slide-content text-center">
     <div class="logo mb-20">Fenix <em>Advisor</em></div>
@@ -330,16 +331,17 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 <section class="slide" id="slide-8">
   <div class="slide-content text-center">
     <span class="tag">Ecosistema</span>
-    <h2>Fenix Advisor se integra con<br><span class="hl">el ecosistema Fenix IA</span></h2>
+    <h2>Fenix Advisor forma parte<br><span class="hl">del ecosistema Fenix IA</span></h2>
     <p style="margin-bottom:44px;max-width:600px;margin-left:auto;margin-right:auto">Combina productos y ahorra. Cada herramienta resuelve un &aacute;rea cr&iacute;tica de tu negocio.</p>
-    <div class="grid-4">
+    <div class="grid-4 grid-eco">
+      <div class="tech-card fi"><div class="tech-icon">&#128274;</div><h3>Privacy</h3><p>El RGPD de tu empresa: registro, textos y firmas. Advisor resuelve las dudas.</p></div>
       <div class="tech-card fi"><div class="tech-icon">&#128269;</div><h3>Prospector</h3><p>Inteligencia comercial B2B. Encuentra clientes potenciales.</p></div>
       <div class="tech-card fi s1"><div class="tech-icon">&#128101;</div><h3>HR</h3><p>RRHH completo para PYMEs. Fichajes, ausencias, documentos.</p></div>
       <div class="tech-card fi s2"><div class="tech-icon">&#128188;</div><h3>Portfolio</h3><p>Gesti&oacute;n de inversiones y cartera con an&aacute;lisis IA.</p></div>
       <div class="tech-card fi s3"><div class="tech-icon">&#128176;</div><h3>Bundles</h3><p>Todas las apps a 9 &euro; por usuario y mes. Fenix TOTAL, todo integrado: 59 &euro; por usuario y mes.</p></div>
     </div>
     <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:36px">
-      <div class="stat fi"><div class="stat-number">4</div><div class="stat-label">Productos especializados</div></div>
+      <div class="stat fi"><div class="stat-number">5</div><div class="stat-label">Productos especializados</div></div>
       <div class="stat fi s1"><div class="stat-number" style="color:var(--purple)">9&euro;</div><div class="stat-label">Por usuario y mes</div></div>
       <div class="stat fi s2"><div class="stat-number" style="color:var(--teal)">59&euro;</div><div class="stat-label">Fenix TOTAL, por usuario y mes</div></div>
     </div>
@@ -350,7 +352,7 @@ p{font-size:1.05rem;line-height:1.7;color:var(--gray)}
 <!-- SLIDE 9: CTA -->
 <!-- ═══════════════════════════════ -->
 <section class="slide" id="slide-9">
-  <div class="glow-orb" style="width:800px;height:800px;background:rgba(225,29,72,.08);top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div class="glow-orb" style="width:800px;height:800px;background:rgba(200,147,90,.08);top:50%;left:50%;transform:translate(-50%,-50%)"></div>
   <div class="slide-content cta-slide">
     <div class="logo mb-20" style="font-size:2.2rem">Fenix <em>Advisor</em></div>
     <h1>Empieza a consultar <span class="hl">hoy</span></h1>
