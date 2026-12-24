@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fenix Advisor · Dudas laborales, fiscales y mercantiles resueltas con tu convenio</title>
+<title>Asistente para consultas laborales y fiscales | Fenix Advisor</title>
 <meta name="description" content="Resuelve dudas laborales, fiscales y contables con Fenix Advisor. Consulta tu convenio colectivo y organiza el calendario de obligaciones de tu empresa.">
 <meta name="author" content="FENIXIA SOLUTIONS S.L.">
 <meta name="robots" content="index, follow">
@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://advisor.fenixia.tech/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://advisor.fenixia.tech/">
-<meta property="og:title" content="Fenix Advisor · Dudas laborales, fiscales y mercantiles resueltas con tu convenio">
+<meta property="og:title" content="Asistente para consultas laborales y fiscales | Fenix Advisor">
 <meta property="og:description" content="Resuelve dudas laborales, fiscales y contables con Fenix Advisor. Consulta tu convenio colectivo y organiza el calendario de obligaciones de tu empresa.">
 <meta property="og:site_name" content="FENIX IA">
 <meta property="og:locale" content="es_ES">
@@ -66,7 +66,74 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
 
 
 <!-- Analítica sin cookies (Umami · stats.fenixia.tech) -->
-<script defer src="https://stats.fenixia.tech/s.js" data-website-id="7ea80d12-ca49-4eef-a9d0-b1d933978ec4" data-domains="advisor.fenixia.tech"></script>
+<script defer src="https://stats.fenixia.tech/s.js" data-before-send="fenixAntesDeEnviar" data-website-id="7ea80d12-ca49-4eef-a9d0-b1d933978ec4" data-domains="advisor.fenixia.tech"></script>
+<script>
+(function () {
+  'use strict';
+  const landing = 'advisor';
+  const tipo = 'llamada';
+  // Solo atribuimos páginas públicas conocidas. No conservamos parámetros ni identificadores.
+  function origen() {
+    if (!document.referrer) return 'sin_referencia';
+    try {
+      const ref = new URL(document.referrer);
+      const rutas = {
+        'one.fenixia.tech/total': 'total',
+        'hr.fenixia.tech/fichaje-con-tablet/': 'fichaje-con-tablet',
+        'prospector.fenixia.tech/alertas-borme-empresas-nuevas/': 'alertas-borme-empresas-nuevas',
+        'sac.fenixia.tech/voice/': 'voice-sac',
+        'sac.fenixia.tech/reclamaciones/': 'reclamaciones-sac',
+        'fenixia.tech/primeras-empresas/': 'primeras-empresas'
+      };
+      const ruta = rutas[ref.hostname + ref.pathname];
+      if (ruta) return ruta;
+      const match = /^(360|advisor|board|cloud|crm|desk|erp|hr|keys|one|portfolio|prospector|rgpd|sac|total|voice)\.fenixia\.tech$/.exec(ref.hostname);
+      if (match) return match[1];
+      if (/^(www\.)?fenixia\.tech$/.test(ref.hostname)) return 'fenixia';
+    } catch (_) {}
+    return 'otro';
+  }
+  window.fenixAntesDeEnviar = function (tipoEnvio, payload) {
+    if (tipoEnvio !== 'event' || payload?.data?.landing !== landing) return payload;
+    const limpio = valor => typeof valor === 'string' ? valor.split(/[?#]/)[0] : valor;
+    return {...payload, url: limpio(payload.url), referrer: limpio(payload.referrer)};
+  };
+  function medir(evento) {
+    try {
+      const result = window.umami?.track?.(evento, {landing, tipo, origen: origen()});
+      result?.catch?.(() => {});
+    } catch (_) { /* La analítica nunca debe bloquear el formulario. */ }
+  }
+  window.fenixConversion = {
+    async crm(response) {
+      try {
+        if (!response.ok) return;
+        this.resultado((await response.json()).resultado);
+      } catch (_) { /* Una respuesta desconocida no acredita una conversión. */ }
+    },
+    resultado(estado) {
+      if (estado === 'creado') {
+        medir('lead_enviado');
+        if (tipo === 'propuesta') medir(landing === 'voice' ? 'solicitud_voice_recibida' : 'solicitud_sac_recibida');
+      } else if (estado === 'duplicado') medir('lead_duplicado');
+    },
+    async alta(response) {
+      try {
+        if (response.status === 202 && (await response.json()).ok === true) medir('alta_solicitada');
+      } catch (_) {}
+    }
+  };
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest?.('a[href],button#contact');
+    if (!a) return;
+    if (a.matches('button#contact')) return medir('clic_propuesta');
+    if (a.origin === 'https://one.fenixia.tech' && a.pathname === '/alta') medir('clic_alta');
+    else if (a.origin === 'https://app.prospector.fenixia.tech' && a.pathname === '/register') medir('clic_registro');
+    else if (a.origin === location.origin && a.hash === '#propuesta') medir('clic_propuesta');
+    else if (a.origin === location.origin && a.hash === '#contacto') medir('clic_contacto');
+  }, true);
+})();
+</script>
 <script>(function(){function t(n,d){if(window.umami){window.umami.track(n,d)}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a){return}var h=a.getAttribute('href')||'',p={pagina:location.pathname};if(/^tel:/i.test(h)){t('telefono',p)}else if(/^mailto:/i.test(h)){t('email',p)}else if(/wa\.me|whatsapp\.com/i.test(h)){t('whatsapp',p)}else if(/^#contact/i.test(h)){p.texto=(a.textContent||'').trim().slice(0,40);t('cta_contacto',p)}else if(/^https?:/i.test(h)&&a.hostname!==location.hostname){p.destino=a.hostname;t('enlace_externo',p)}},true);document.addEventListener('submit',function(e){t('formulario',{pagina:location.pathname,form:e.target.id||e.target.getAttribute('name')||''})},true)})();</script>
 <style>footer .fx-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding-top:16px;margin-top:14px;border-top:1px solid currentColor;font-size:14px;line-height:1.35;max-width:430px}
 footer .fx-contact a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
@@ -80,7 +147,7 @@ footer .fx-products li{min-width:0;overflow-wrap:anywhere}
 @media(min-width:481px) and (max-width:980px){footer.pie>.envoltura.fx-family{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:640px){footer.pie>.envoltura.fx-family{grid-template-columns:1fr}}
 @media(max-width:345px){footer ul.fx-products,footer .fx-contact{grid-template-columns:1fr}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fenix Advisor · Dudas laborales, fiscales y mercantiles resueltas con tu convenio", "url": "https://advisor.fenixia.tech/", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "FENIX IA", "url": "https://fenixia.tech/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Asistente para consultas laborales y fiscales | Fenix Advisor", "url": "https://advisor.fenixia.tech/", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "FENIX IA", "url": "https://fenixia.tech/"}}</script>
 </head>
 <body class="tema-advisor">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -93,7 +160,7 @@ footer .fx-products li{min-width:0;overflow-wrap:anywhere}
 <section class="portada editorial"><div class="envoltura">
   <div>
     <h1>¿Qué dice tu convenio?</h1>
-    <p class="entradilla">Fenix Advisor responde las dudas laborales, fiscales y mercantiles de tu empresa con el Estatuto de los Trabajadores y el convenio colectivo de tu sector, y te dice en qué artículos se apoya.</p>
+    <p class="entradilla">Resuelve dudas laborales, fiscales y mercantiles con Fenix Advisor. Para una consulta laboral, contrasta tu convenio con el Estatuto de los Trabajadores y revisa los artículos citados.</p>
     <div class="acciones"><a class="boton boton-principal" href="https://one.fenixia.tech/alta?app=advisor">Crear cuenta</a><a class="boton boton-secundario" href="#como-funciona">Ver cómo funciona</a></div>
     <p class="nota">Crea la cuenta y pruébalo con tu propia empresa.</p>
   </div>
@@ -113,7 +180,7 @@ footer .fx-products li{min-width:0;overflow-wrap:anywhere}
   }, {threshold: 0.1});
   observer.observe(video);
 })();
-</script></div></section><section class="bloque" id="como-funciona"><div class="envoltura"><div class="bloque-cab"><h2>Cómo funciona</h2><p>Respuestas pensadas para tu empresa, no genéricas.</p></div><ol class="pasos"><li><h3>Configuras tu empresa</h3><p>Actividad (CNAE), provincia y plantilla. Con eso te propone los convenios que te pueden aplicar.</p></li><li><h3>Preguntas</h3><p>Vacaciones, permisos, contratos, IVA, cuentas anuales… en lenguaje normal.</p></li><li><h3>Respuesta con sus fuentes</h3><p>Cruza el Estatuto con tu convenio y cita los artículos, para que puedas comprobarlo.</p></li></ol></div></section><section class="bloque" id="funciones"><div class="envoltura"><div class="rasgos"><div><h2>Lo que hace por ti</h2></div><ul><li><strong>Consultas con IA</strong><span>Laboral, fiscal, mercantil y contable, más protección de datos, seguridad de la información y ciberseguridad.</span></li><li><strong>Convenios colectivos</strong><span>Más de 3.600 convenios vigentes publicados en el BOE, de sector y de empresa, buscables por actividad.</span></li><li><strong>Estatuto más convenio</strong><span>Parte del mínimo legal y aplica lo que mejora tu convenio.</span></li><li><strong>Checklist de cumplimiento</strong><span>Las obligaciones que te tocan según tu empresa, para ir marcándolas.</span></li><li><strong>Calendario de obligaciones</strong><span>Los plazos fiscales y laborales del año, con lo que ya has hecho.</span></li><li><strong>Historial y equipo</strong><span>Todas las consultas guardadas por área, y varios usuarios y empresas en la misma cuenta.</span></li></ul></div></div></section><section class="bloque" id="rgpd"><div class="envoltura"><div class="bloque-cab"><h2>Para el RGPD, Fenix Privacy</h2><p>Advisor resuelve tus dudas de protección de datos. Fenix Privacy se ocupa del trabajo: prepara el registro de actividades, los textos de tu web y los documentos que firma tu equipo.</p></div><a class="boton boton-secundario" href="https://rgpd.fenixia.tech/">Ver Fenix Privacy</a></div></section><section class="bloque" id="precios"><div class="envoltura"><div class="bloque-cab"><h2>Precios</h2><p>Por usuario y mes. Sin mínimo ni permanencia.</p></div><div class="precio-unico"><div class="pu-cifra"><b>9 €</b><small>por usuario y mes</small><ul><li>Sin mínimo ni permanencia</li><li>Precios sin IVA</li><li>Requiere tu propia clave de la API de Claude: el consumo de la IA lo pagas tú a Anthropic</li></ul><a class="boton boton-principal" href="https://one.fenixia.tech/alta?app=advisor">Crear cuenta</a></div><div class="pu-incluye"><h3>Incluye</h3><ul><li>Respuestas con el artículo del Estatuto o del convenio</li><li>Historial de consultas por área</li><li>Varios usuarios y empresas en la misma cuenta</li></ul></div></div><p class="precios-pie">La IA funciona con la clave de la API de Claude de tu empresa; el consumo lo pagas tú a Anthropic. Las respuestas son orientativas: para decisiones con consecuencias legales, consulta a un profesional. ¿Eres de las primeras empresas? Tenemos 20 plazas con todo gratis durante 6 meses: <a href="https://fenixia.tech/primeras-empresas/">mira el programa</a>.</p></div></section><section class="bloque" id="preguntas"><div class="envoltura"><div class="bloque-cab"><h2>Preguntas</h2></div><div class="preguntas"><details><summary>¿Cuánto cuesta?</summary><p>9 € por usuario y mes, sin mínimo ni permanencia. Precios sin IVA. Necesitas tu propia clave de la API de Claude.</p></details><details><summary>¿Sustituye a mi gestoría?</summary><p>No. Resuelve las dudas del día a día al momento y te ayuda a llegar a la gestoría con la pregunta clara. Las decisiones importantes, con un profesional.</p></details><details><summary>¿Cómo sabe qué convenio me aplica?</summary><p>Por la actividad de tu empresa te propone los convenios de tu sector y, si lo tienes, el de tu propia empresa. Tú eliges el que aplica.</p></details><details><summary>¿Puedo comprobar las respuestas?</summary><p>Sí. Cada respuesta indica los artículos del Estatuto o del convenio en los que se apoya.</p></details><details><summary>Soy gestoría, ¿me sirve?</summary><p>Sí. Puedes dar de alta varias empresas y consultar cada una con su convenio.</p></details></div></div></section>
+</script></div></section><section class="bloque" id="como-funciona"><div class="envoltura"><div class="bloque-cab"><h2>Cómo consultar tu convenio colectivo</h2><p>Respuestas pensadas para tu empresa, no genéricas.</p></div><ol class="pasos"><li><h3>Configuras tu empresa</h3><p>Actividad (CNAE), provincia y plantilla. Con eso te propone los convenios que te pueden aplicar.</p></li><li><h3>Preguntas</h3><p>Vacaciones, permisos, contratos, IVA, cuentas anuales… en lenguaje normal.</p></li><li><h3>Respuesta con sus fuentes</h3><p>Cruza el Estatuto con tu convenio y cita los artículos, para que puedas comprobarlo.</p></li></ol></div></section><section class="bloque" id="funciones"><div class="envoltura"><div class="rasgos"><div><h2>Lo que hace por ti</h2></div><ul><li><strong>Consultas con IA</strong><span>Laboral, fiscal, mercantil y contable, más protección de datos, seguridad de la información y ciberseguridad.</span></li><li><strong>Convenios colectivos</strong><span>Más de 3.600 convenios vigentes publicados en el BOE, de sector y de empresa, buscables por actividad.</span></li><li><strong>Estatuto más convenio</strong><span>Parte del mínimo legal y aplica lo que mejora tu convenio.</span></li><li><strong>Checklist de cumplimiento</strong><span>Las obligaciones que te tocan según tu empresa, para ir marcándolas.</span></li><li><strong>Calendario de obligaciones</strong><span>Los plazos fiscales y laborales del año, con lo que ya has hecho.</span></li><li><strong>Historial y equipo</strong><span>Todas las consultas guardadas por área, y varios usuarios y empresas en la misma cuenta.</span></li></ul></div></div></section><section class="bloque" id="rgpd"><div class="envoltura"><div class="bloque-cab"><h2>Para el RGPD, Fenix Privacy</h2><p>Advisor resuelve tus dudas de protección de datos. Fenix Privacy se ocupa del trabajo: prepara el registro de actividades, los textos de tu web y los documentos que firma tu equipo.</p></div><a class="boton boton-secundario" href="https://rgpd.fenixia.tech/">Ver Fenix Privacy</a></div></section><section class="bloque" id="precios"><div class="envoltura"><div class="bloque-cab"><h2>Precios</h2><p>Por usuario y mes. Sin mínimo ni permanencia.</p></div><div class="precio-unico"><div class="pu-cifra"><b>9 €</b><small>por usuario y mes</small><ul><li>Sin mínimo ni permanencia</li><li>Precios sin IVA</li><li>Requiere tu propia clave de la API de Claude: el consumo de la IA lo pagas tú a Anthropic</li></ul><a class="boton boton-principal" href="https://one.fenixia.tech/alta?app=advisor">Crear cuenta</a></div><div class="pu-incluye"><h3>Incluye</h3><ul><li>Respuestas con el artículo del Estatuto o del convenio</li><li>Historial de consultas por área</li><li>Varios usuarios y empresas en la misma cuenta</li></ul></div></div><p class="precios-pie">La IA funciona con la clave de la API de Claude de tu empresa; el consumo lo pagas tú a Anthropic. Las respuestas son orientativas: para decisiones con consecuencias legales, consulta a un profesional. ¿Eres de las primeras empresas? Tenemos 20 plazas con todo gratis durante 6 meses: <a href="https://fenixia.tech/primeras-empresas/">mira el programa</a>.</p></div></section><section class="bloque" id="preguntas"><div class="envoltura"><div class="bloque-cab"><h2>Preguntas</h2></div><div class="preguntas"><details><summary>¿Cuánto cuesta?</summary><p>9 € por usuario y mes, sin mínimo ni permanencia. Precios sin IVA. Necesitas tu propia clave de la API de Claude.</p></details><details><summary>¿Sustituye a mi gestoría?</summary><p>No. Resuelve las dudas del día a día al momento y te ayuda a llegar a la gestoría con la pregunta clara. Las decisiones importantes, con un profesional.</p></details><details><summary>¿Cómo sabe qué convenio me aplica?</summary><p>Por la actividad de tu empresa te propone los convenios de tu sector y, si lo tienes, el de tu propia empresa. Tú eliges el que aplica.</p></details><details><summary>¿Puedo comprobar las respuestas?</summary><p>Sí. Cada respuesta indica los artículos del Estatuto o del convenio en los que se apoya.</p></details><details><summary>Soy gestoría, ¿me sirve?</summary><p>Sí. Puedes dar de alta varias empresas y consultar cada una con su convenio.</p></details></div></div></section>
 <section class="final con-formulario" id="contacto"><div class="envoltura"><div><h2>¿Prefieres que te lo enseñemos?</h2><p>Déjanos tus datos y te llamamos para verlo con tu empresa. O crea la cuenta y empieza ya.</p><p class="otra-via">También en <a href="mailto:contacto@fenixia.tech">contacto@fenixia.tech</a> o en el <a href="tel:+34865456254">865 456 254</a>.</p></div><div><form class="formulario" id="form-contacto" novalidate><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Empresa<input name="empresa" autocomplete="organization"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label><label class="ancho">Cuéntanos (opcional)<textarea name="mensaje" maxlength="1500"></textarea></label><input class="trampa" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="casilla ancho"><input type="checkbox" name="privacidad" required> <span>He leído la <a href="https://fenixia.tech/privacidad/?desde=advisor" target="_blank" rel="noopener">política de privacidad</a> y acepto que me contactéis por esta solicitud.</span></label><label class="casilla ancho"><input type="checkbox" name="comerciales"> <span>Quiero recibir por email novedades y ofertas de FENIX IA. Opcional; puedes darte de baja cuando quieras.</span></label><p class="form-aviso error" id="form-error" role="alert" hidden></p><button class="boton" type="submit">Quiero que me llaméis</button></form><div class="form-ok" id="form-ok" role="status" hidden><strong>Recibido.</strong>Te escribimos en menos de 24 horas.</div></div></div></section>
 </main>
 <footer class="pie"><div class="envoltura fx-family">
@@ -121,7 +188,7 @@ footer .fx-products li{min-width:0;overflow-wrap:anywhere}
     <a class="marca" href="https://fenixia.tech/"><img src="fenix.png" alt="" width="34" height="34"><span><b>FENIX</b> IA</span></a>
     <p style="margin-top:12px;max-width:26em">Herramientas con inteligencia artificial para empresas, hechas en Elche.</p><div class="fx-contact"><a href="https://voice.fenixia.tech/"><b>Fenix Voice IA</b><span>Centralita inteligente</span></a><a href="https://sac.fenixia.tech/"><b>Fenix SAC</b><span>Atención al cliente</span></a><a href="https://sac.fenixia.tech/reclamaciones/">Reclamaciones</a><a href="https://sac.fenixia.tech/voice/">SAC + Voice IA</a></div>
   </div>
-  <div><h4>Productos</h4><ul class="fx-products"><li><a href="https://one.fenixia.tech/">Fenix ONE</a></li><li><a href="https://360.fenixia.tech/">Fenix 360</a></li><li><a href="https://prospector.fenixia.tech/">Fenix Prospector</a></li><li><a href="https://crm.fenixia.tech/">Fenix CRM</a></li><li><a href="https://board.fenixia.tech/">Fenix Board</a></li><li><a href="https://desk.fenixia.tech/">Fenix Desk</a></li><li><a href="https://portfolio.fenixia.tech/">Fenix Portfolio</a></li><li><a href="https://hr.fenixia.tech/">Fenix HR</a></li><li><a href="https://erp.fenixia.tech/">Fenix ERP</a></li><li><a href="https://rgpd.fenixia.tech/">Fenix Privacy</a></li></ul></div>
+  <div><h4>Productos</h4><ul class="fx-products"><li><a href="https://one.fenixia.tech/">Fenix ONE</a></li><li><a href="https://prospector.fenixia.tech/">Fenix Prospector</a></li><li><a href="https://crm.fenixia.tech/">Fenix CRM</a></li><li><a href="https://hr.fenixia.tech/">Fenix HR</a></li><li><a href="https://erp.fenixia.tech/">Fenix ERP</a></li><li><a href="https://rgpd.fenixia.tech/">Fenix Privacy</a></li></ul></div>
   <div><h4>Legal</h4><ul>
     <li><a href="https://fenixia.tech/aviso-legal/?desde=advisor">Aviso legal</a></li>
     <li><a href="https://fenixia.tech/privacidad/?desde=advisor">Privacidad</a></li>
@@ -157,7 +224,7 @@ footer .fx-products li{min-width:0;overflow-wrap:anywhere}
       const r = await fetch("https://crm.fenixia.tech/api/public/leads", { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({token: "sj0C1rn7OGz7X0kOUZzPsGsQWyan2gUr0nR6RGW7OMlMhhhG", nombre: d.nombre, email: d.email, empresa: d.empresa, telefono: d.telefono, mensaje: ('' + [d.interes && ('Interés: ' + d.interes), d.telefono && ('Teléfono: ' + d.telefono), d.mensaje, 'Comunicaciones comerciales: ' + (d.comerciales ? 'sí, aceptadas el ' + d.cuando + ' en ' + location.host + location.pathname : 'no')].filter(Boolean).join('\n')).slice(0, 2000), origen: "advisor.fenixia.tech"}) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       fc.hidden = true; document.getElementById('form-ok').hidden = false;
-      if (window.umami) window.umami.track('lead_enviado', { interes: d.interes || '' });
+      window.fenixConversion?.crm(r);
     } catch (e) {
       b.disabled = false; b.textContent = t;
       err.innerHTML = 'No se ha podido enviar. Escríbenos a <a href="mailto:contacto@fenixia.tech">contacto@fenixia.tech</a> o llama al 865 456 254.'; err.hidden = false;
