@@ -1,0 +1,13 @@
+# Fenix Advisor
+
+> Resuelve dudas laborales, fiscales y contables con Fenix Advisor. Consulta tu convenio colectivo y organiza el calendario de obligaciones de tu empresa.
+
+## Información oficial
+
+- [Asistente para consultas laborales y fiscales](https://advisor.fenixia.tech/)
+
+## Productos relacionados
+
+- [Fenix ONE](https://one.fenixia.tech/) — Compara los productos y servicios de Fenix ONE para gestionar ventas, facturación y atención al cliente. Elige CRM, ERP, SAC o centralita con IA según tu equipo.
+- [Fenix TOTAL](https://total.fenixia.tech/) — Gestiona ventas, facturación, bancos y soporte en un solo programa con Fenix TOTAL. ERP y CRM integrados por 59 € al mes por usuario, sin IVA.
+- [Fenix ERP](https://erp.fenixia.tech/) — Fenix ERP reúne facturación, bot de compras, contabilización automática y conciliación bancaria con BankSync. Gestiona varias empresas desde el mismo acceso.
