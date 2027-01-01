@@ -5,6 +5,7 @@
 ## Información oficial
 
 - [Asistente para consultas laborales y fiscales](https://advisor.fenixia.tech/)
+- [Novedades normativas](https://advisor.fenixia.tech/#novedades) — Resumen diario de lo que afecta a empresas y autónomos en el BOE y los boletines de 15 comunidades autónomas.
 
 ## Productos relacionados
 
