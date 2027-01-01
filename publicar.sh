@@ -29,7 +29,7 @@ ok()    { echo -e "${VERDE}[OK]${NC} $*"; }
 error() { echo -e "${ROJO}[ERROR]${NC} $*" >&2; }
 
 # Ficheros que forman la web (nada de .git, CNAME ni este script).
-FICHEROS="index.html presentacion.html aviso-legal.html captura.jpg familia.css favicon.ico logo.png fenix.png apple-touch-icon.png fonts screenshots clip.mp4 clip.jpg llms.txt robots.txt sitemap.xml 478d2aae6ef67c9fc6b817d9e85597db.txt"
+FICHEROS="index.html presentacion.html aviso-legal.html captura.jpg captura-900.jpg familia.css favicon.ico logo.png fenix.png apple-touch-icon.png fonts screenshots clip.mp4 clip.jpg llms.txt robots.txt sitemap.xml 478d2aae6ef67c9fc6b817d9e85597db.txt"
 for f in $FICHEROS; do
   [ -e "$DIR/$f" ] || { error "Falta $f en $DIR"; exit 1; }
 done
